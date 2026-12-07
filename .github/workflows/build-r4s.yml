@@ -26,8 +26,8 @@ jobs:
         env:
           R4S_ROOT_PASSWORD_HASH: ${{ secrets.R4S_ROOT_PASSWORD_HASH }}
         run: |
-          if [[ -z "$R4S_ROOT_PASSWORD_HASH" ]]; then
-            echo '::error::Configure the R4S_ROOT_PASSWORD_HASH repository secret before building.'
+          if [[ -z "$R4S_ROOT_PASSWORD_HASH" && ! -s config/r4s-root-password.hash ]]; then
+            echo '::error::Set R4S_ROOT_PASSWORD_HASH or add config/r4s-root-password.hash before building.'
             exit 1
           fi
           bash scripts/build-r4s.sh dist

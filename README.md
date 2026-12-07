@@ -16,7 +16,7 @@ bash scripts/build-r4s.sh
 
 默认输出到 `dist/`。也可以指定输出目录，例如 `bash scripts/build-r4s.sh /mnt/d/R4S/firmware`。产物包括 R4S 的 squashfs 镜像、软件包清单和 `SHA256SUMS`。Linux 构建目录默认位于 `~/.cache/r4s-imagebuilder/`，可以通过 `R4S_BUILD_DIR` 指定 Linux 文件系统上的其他目录。
 
-如需在自用镜像里沿用原 root 密码，输入已有的完整密码哈希：
+仓库的 `config/r4s-root-password.hash` 保存默认 root 密码的完整哈希。构建时直接读取这个文件。需要为本地构建临时替换哈希时，可以使用环境变量，它优先于配置文件：
 
 ```bash
 read -rsp '请输入 root 密码哈希：' root_hash
@@ -25,11 +25,11 @@ R4S_ROOT_PASSWORD_HASH="$root_hash" bash scripts/build-r4s.sh /mnt/d/R4S/firmwar
 unset root_hash
 ```
 
-密码哈希会进入镜像，自用产物请存放在本地。未提供哈希时，首次登录后设置密码。
+密码哈希会进入镜像，自用产物请存放在本地。
 
 ## GitHub Actions
 
-先在 GitHub 仓库的 **Settings → Secrets and variables → Actions** 添加仓库 Secret `R4S_ROOT_PASSWORD_HASH`，值为原 root 密码的完整哈希。随后在 **Actions → Build R4S** 点击 **Run workflow**。构建完成后从该次运行的 **Artifacts** 下载固件。缺少 Secret 时构建会报错。
+在 **Actions → Build R4S** 点击 **Run workflow**，构建完成后从该次运行的 **Artifacts** 下载固件。默认读取仓库的 `config/r4s-root-password.hash`。如需临时覆盖，在 **Settings → Secrets and variables → Actions** 设置 `R4S_ROOT_PASSWORD_HASH`。
 
 Actions 产物包含预设密码的哈希。有仓库读取权限的 GitHub 用户可以下载 Artifact。
 
