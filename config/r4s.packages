@@ -1,0 +1,16 @@
+luci
+luci-i18n-base-zh-cn
+luci-theme-argon
+luci-app-argon-config
+luci-i18n-argon-config-zh-cn
+luci-app-passwall
+luci-i18n-passwall-zh-cn
+frpc
+luci-app-frpc
+luci-i18n-frpc-zh-cn
+luci-app-openclash
+ddns-go
+luci-app-ddns-go
+tailscale
+luci-app-tailscale-community
+zsh
