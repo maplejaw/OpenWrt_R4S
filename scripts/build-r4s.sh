@@ -30,10 +30,6 @@ local_password_file="$repo/config/r4s-root-password.hash"
 if [[ -z $password_hash && -f $local_password_file ]]; then
     password_hash=$(<"$local_password_file")
     password_hash=${password_hash%$'\r'}
-    if [[ -z $password_hash ]]; then
-        echo 'config/r4s-root-password.hash is empty.' >&2
-        exit 1
-    fi
 fi
 if [[ -n $password_hash && ! $password_hash =~ ^\$(1|5|6)\$[^[:space:]:]+\$[./A-Za-z0-9]+$ ]]; then
     echo 'Provide a complete crypt(3) hash in R4S_ROOT_PASSWORD_HASH or config/r4s-root-password.hash.' >&2

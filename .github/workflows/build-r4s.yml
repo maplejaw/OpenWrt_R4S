@@ -25,12 +25,7 @@ jobs:
       - name: Build the firmware
         env:
           R4S_ROOT_PASSWORD_HASH: ${{ secrets.R4S_ROOT_PASSWORD_HASH }}
-        run: |
-          if [[ -z "$R4S_ROOT_PASSWORD_HASH" && ! -s config/r4s-root-password.hash ]]; then
-            echo '::error::Set R4S_ROOT_PASSWORD_HASH or add config/r4s-root-password.hash before building.'
-            exit 1
-          fi
-          bash scripts/build-r4s.sh dist
+        run: bash scripts/build-r4s.sh dist
 
       - name: Upload the firmware
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
