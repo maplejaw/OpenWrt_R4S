@@ -33,7 +33,7 @@ unset root_hash
 
 若配置了预设密码，Actions 产物会包含对应哈希。有仓库读取权限的 GitHub 用户可以下载 Artifact。
 
-修改预装软件包请编辑 `config/r4s.packages`，修改旁路由地址请编辑 `scripts/r4s-firstboot.sh`。旧的 21.02 源码编译配置留在 `config/r4s.config` 供参考。
+修改预装软件包请编辑 `config/r4s.packages`，修改旁路由地址请编辑 `scripts/r4s-firstboot.sh`。旧的 21.02 构建文件归档在 [`old/`](old/)，包括原来的 [R4S 编译配置](old/config/r4s.config)。
 
 ## 原版说明（ImmortalWrt 21.02，2022 年）
 
@@ -44,7 +44,7 @@ unset root_hash
 
 本固件基于immortalwrt-21.02编译，**仅自用！！！**
 
-如有想借鉴编译的，请fork后自定义scripts/diy-part2.sh中的side_ip和main_ip，并且注释掉修改密码的那行。默认开启IPV6和DHCP，如果旁路由不需要的话，可登录后台手动关闭！
+如有想借鉴编译的，请 fork 后自定义 [`old/scripts/diy-part2.sh`](old/scripts/diy-part2.sh) 中的 `side_ip` 和 `main_ip`，并且注释掉修改密码的那行。默认开启 IPV6 和 DHCP，如果旁路由不需要的话，可登录后台手动关闭！
 
 **关闭DHCP**：
 1. 网络->接口->编辑->DHCP服务器->常规设置：勾选忽略此接口。
