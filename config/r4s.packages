@@ -1,7 +1,6 @@
 luci
 luci-i18n-base-zh-cn
 luci-theme-argon
-luci-app-argon-config
 luci-i18n-argon-config-zh-cn
 luci-app-passwall
 luci-i18n-passwall-zh-cn
@@ -11,6 +10,8 @@ luci-i18n-frpc-zh-cn
 luci-app-openclash
 ddns-go
 luci-app-ddns-go
+luci-i18n-ddns-go-zh-cn
 tailscale
 luci-app-tailscale-community
+luci-i18n-tailscale-community-zh-cn
 zsh

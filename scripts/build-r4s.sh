@@ -61,6 +61,7 @@ if [[ -n $password_hash ]]; then
 fi
 unset password_hash
 bash "$repo/scripts/preset-terminal-tools.sh" "$overlay"
+bash "$repo/scripts/preset-clash-core.sh" "$overlay"
 
 mapfile -t packages < "$repo/config/r4s.packages"
 mkdir -p "$stage/images" "$work/$builder/tmp"
@@ -72,12 +73,13 @@ if ! grep -Eq '^CONFIG_TARGET_KERNEL_PARTSIZE=[0-9]+$' .config; then
 fi
 sed -i "s/^CONFIG_TARGET_KERNEL_PARTSIZE=.*/CONFIG_TARGET_KERNEL_PARTSIZE=$kernel_partsize/" .config
 make image PROFILE="$profile" ROOTFS_PARTSIZE="$rootfs_partsize" PACKAGES="${packages[*]}" \
-    FILES="$overlay" BIN_DIR="$stage/images" \
-    DISABLED_SERVICES='openclash passwall passwall_server'
+    FILES="$overlay" BIN_DIR="$stage/images"
 
 rootfs=build_dir/target-aarch64_generic_musl/root-rockchip
 cmp "$overlay/www/luci-static/argon/background/1.png" "$rootfs/www/luci-static/argon/background/1.png"
 cmp "$overlay/etc/uci-defaults/zz-r4s-local" "$rootfs/etc/uci-defaults/zz-r4s-local"
+cmp "$overlay/etc/openclash/core/clash_meta" "$rootfs/etc/openclash/core/clash_meta"
+test -x "$rootfs/etc/openclash/core/clash_meta"
 test -x "$rootfs/usr/bin/zsh"
 test -f "$rootfs/root/.oh-my-zsh/themes/ys.zsh-theme"
 if [[ -f $overlay/etc/r4s-root-password-hash ]]; then

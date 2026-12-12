@@ -1,6 +1,6 @@
 # NanoPi R4S 旁路由固件
 
-使用 ImmortalWrt 25.12.2 ImageBuilder 构建普通 NanoPi R4S 固件。启动分区为 64 MiB，根分区为 1 GiB。预装 PassWall、FRP、OpenClash、DDNS-Go 和 Tailscale。FRP 使用该版本的 ImmortalWrt 软件源。PassWall 和 OpenClash 默认关闭，OpenClash 的 Mihomo 核心在设备上配置。
+使用 ImmortalWrt 25.12.2 ImageBuilder 构建普通 NanoPi R4S 固件。启动分区为 64 MiB，根分区为 1 GiB。预装 PassWall、FRP、OpenClash、DDNS-Go 和 Tailscale。FRP 使用该版本的 ImmortalWrt 软件源。构建时下载并校验最新正式版的 ARM64 Mihomo，预装为 OpenClash 的 Meta 核心。PassWall 和 OpenClash 的开机自启沿用软件包默认设置。
 
 LuCI 默认简体中文，使用 Argon 和仓库里的登录壁纸。SSH 登录使用 zsh，带原来的 Oh My Zsh 配置、`ys` 主题和三个扩展。R4S 管理地址为 `192.168.50.2/24`，网关和 DNS 为 `192.168.50.1`。主路由负责 DHCP 和 IPv6 RA。
 
